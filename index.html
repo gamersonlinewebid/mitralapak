@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitra Lapak - Pasar Warung Online: Belanja Hemat via Shopee &amp; Tokopedia</title>
+<meta name="description" content="Mitra Lapak mengumpulkan kebutuhan warung dan rumah tangga dengan tautan belanja Shopee dan Tokopedia. Cari barang, bandingkan, lalu belanja langsung di marketplace favoritmu.">
+<meta name="keywords" content="pasar warung online, belanja warung, affiliate shopee, affiliate tokopedia, kebutuhan rumah tangga murah">
+<link rel="canonical" href="https://mitralapak.my.id/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mitra Lapak - Pasar Warung Online">
+<meta property="og:description" content="Kumpulan rekomendasi belanja kebutuhan warung dengan tautan Shopee dan Tokopedia.">
+<meta property="og:url" content="https://mitralapak.my.id/">
+<meta name="theme-color" content="#fdf6ec">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true">🛒</span> Mitra Lapak</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/#produk">Produk</a>
+      <a href="/#cara">Cara Belanja</a>
+      <a href="/affiliate">Disclosure</a>
+      <a href="/privacy">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Pasar warung online, belanja langsung dari Shopee &amp; Tokopedia</h1>
+    <p>Kebutuhan warung, dapur, dan rumah tangga dikurasi satu per satu. Klik barangnya, pilih marketplace favoritmu, lalu transaksi tetap aman di Shopee atau Tokopedia.</p>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Cari barang, misal: minyak, kopi, detergen…" aria-label="Cari produk">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    <div class="note">
+      Sebagian tautan di halaman ini adalah <strong>tautan affiliate</strong>. Kami bisa mendapat komisi kecil dari pembelianmu tanpa tambahan harga. <a href="/affiliate">Baca detailnya</a>.
+    </div>
+  </section>
+
+  <h2 class="section-title" id="produk">Produk pilihan</h2>
+  <div class="grid" id="productGrid" aria-live="polite"></div>
+
+  <h2 class="section-title" id="cara">Cara belanja</h2>
+  <div class="steps">
+    <div class="step"><b>1. Pilih barang</b><span>Gunakan pencarian atau filter kategori untuk menemukan kebutuhanmu.</span></div>
+    <div class="step"><b>2. Klik marketplace</b><span>Tombol Shopee atau Tokopedia membawa kamu ke tokonya.</span></div>
+    <div class="step"><b>3. Bayar di sana</b><span>Pembayaran, pengiriman, dan garansi tetap ditangani marketplace, bukan situs ini.</span></div>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true"></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Mitra Lapak · dibuat di Indonesia untuk warung tetangga</span>
+    <span>
+      <a href="/affiliate">Affiliate Disclosure</a> ·
+      <a href="/privacy">Privasi</a> ·
+      <a href="/terms">Ketentuan</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+// Isi tautan affiliate kamu di sini. Kosongkan ("") untuk memakai pencarian marketplace.
+var AFFILIATE = {
+  shopee: "",
+  tokopedia: ""
+};
+
+var PRODUCTS = [
+  { name: "Minyak Goreng 2L", cat: "Dapur", emoji: "🫗", price: "± Rp35.000", note: "kisaran harga" },
+  { name: "Beras Pandan Wangi 5kg", cat: "Dapur", emoji: "🍚", price: "± Rp68.000", note: "kisaran harga" },
+  { name: "Gula Pasir 1kg", cat: "Dapur", emoji: "🍬", price: "± Rp17.000", note: "kisaran harga" },
+  { name: "Kopi Bubuk Sachet 165g", cat: "Minuman", emoji: "☕", price: "± Rp15.000", note: "kisaran harga" },
+  { name: "Teh Celup isi 25", cat: "Minuman", emoji: "🍵", price: "± Rp9.000", note: "kisaran harga" },
+  { name: "Indomie Goreng (1 dus)", cat: "Dapur", emoji: "🍜", price: "± Rp120.000", note: "kisaran harga" },
+  { name: "Kerupuk Udang 250g", cat: "Snack", emoji: "🍤", price: "± Rp12.000", note: "kisaran harga" },
+  { name: "Sosis Sapi frozen", cat: "Dapur", emoji: "🌭", price: "± Rp25.000", note: "kisaran harga" },
+  { name: "Sabun Cuci Piring 800ml", cat: "Kebersihan", emoji: "🧴", price: "± Rp14.000", note: "kisaran harga" },
+  { name: "Detergen Bubuk 800g", cat: "Kebersihan", emoji: "🧼", price: "± Rp20.000", note: "kisaran harga" },
+  { name: "Sikat & Pengki Set", cat: "Kebersihan", emoji: "🧹", price: "± Rp25.000", note: "kisaran harga" },
+  { name: "Powerbank 10.000mAh", cat: "Elektronik", emoji: "🔋", price: "± Rp150.000", note: "kisaran harga" }
+];
+
+var activeCat = "Semua";
+var query = "";
+var grid = document.getElementById("productGrid");
+var chips = document.getElementById("chips");
+
+function categories() {
+  var set = ["Semua"];
+  PRODUCTS.forEach(function (p) { if (set.indexOf(p.cat) === -1) set.push(p.cat); });
+  return set;
+}
+
+function shopeeUrl(name) {
+  if (AFFILIATE.shopee) return AFFILIATE.shopee;
+  return "https://shopee.co.id/search?keyword=" + encodeURIComponent(name);
+}
+function tokpedUrl(name) {
+  if (AFFILIATE.tokopedia) return AFFILIATE.tokopedia;
+  return "https://www.tokopedia.com/search?q=" + encodeURIComponent(name);
+}
+
+function render() {
+  grid.textContent = "";
+  var items = PRODUCTS.filter(function (p) {
+    var okCat = activeCat === "Semua" || p.cat === activeCat;
+    var okQ = !query || p.name.toLowerCase().indexOf(query) !== -1 || p.cat.toLowerCase().indexOf(query) !== -1;
+    return okCat && okQ;
+  });
+  if (!items.length) {
+    var empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Barangnya belum ada. Coba kata lain atau pilih kategori Semua.";
+    grid.appendChild(empty);
+    return;
+  }
+  items.forEach(function (p) {
+    var card = document.createElement("article");
+    card.className = "card";
+    var thumb = document.createElement("div");
+    thumb.className = "thumb";
+    thumb.textContent = p.emoji;
+    thumb.setAttribute("aria-hidden", "true");
+    var body = document.createElement("div");
+    body.className = "card-body";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = p.cat;
+    var h3 = document.createElement("h3");
+    h3.textContent = p.name;
+    var price = document.createElement("div");
+    price.className = "price";
+    price.textContent = p.price + " ";
+    var small = document.createElement("small");
+    small.textContent = "(" + p.note + ")";
+    price.appendChild(small);
+    var row = document.createElement("div");
+    row.className = "buy-row";
+    var shopee = document.createElement("a");
+    shopee.className = "buy shopee";
+    shopee.href = shopeeUrl(p.name);
+    shopee.target = "_blank";
+    shopee.rel = "sponsored noopener noreferrer";
+    shopee.textContent = "Shopee";
+    var tokped = document.createElement("a");
+    tokped.className = "buy tokped";
+    tokped.href = tokpedUrl(p.name);
+    tokped.target = "_blank";
+    tokped.rel = "sponsored noopener noreferrer";
+    tokped.textContent = "Tokopedia";
+    row.appendChild(shopee);
+    row.appendChild(tokped);
+    body.appendChild(tag);
+    body.appendChild(h3);
+    body.appendChild(price);
+    body.appendChild(row);
+    card.appendChild(thumb);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+function renderChips() {
+  chips.textContent = "";
+  categories().forEach(function (cat) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (cat === activeCat ? " active" : "");
+    b.textContent = cat;
+    b.addEventListener("click", function () { activeCat = cat; renderChips(); render(); });
+    chips.appendChild(b);
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", function (e) {
+  query = e.target.value.trim().toLowerCase();
+  render();
+});
+
+renderChips();
+render();
+</script>
+</body>
+</html>
