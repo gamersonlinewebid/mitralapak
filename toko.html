@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direktori Toko Shopee - Mitra Lapak</title>
+<meta name="description" content="Direktori 99 toko Shopee pilihan dengan komisi ekstra hingga 15%, dilengkapi tautan affiliate. Cocok untuk kebutuhan warung dan rumah tangga.">
+<meta name="keywords" content="toko shopee, direktori toko online, komisi shopee, affiliate shopee, belanja online">
+<link rel="canonical" href="https://mitralapak.my.id/toko">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Direktori Toko Shopee - Mitra Lapak">
+<meta property="og:description" content="Direktori 99 toko Shopee pilihan dengan komisi ekstra hingga 15%.">
+<meta property="og:url" content="https://mitralapak.my.id/toko">
+<meta name="theme-color" content="#fdf6ec">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9713908345636145" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="/style.css">
+<style>
+.toko-toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+.toko-toolbar input { flex:1; min-width:220px; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:#fff; font:inherit; }
+.toko-toolbar select { padding:12px 14px; border:1px solid var(--line); border-radius:14px; background:#fff; font:inherit; }
+.toko-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; padding-bottom:50px; }
+.toko-card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+.toko-card h3 { margin:0; font-size:16px; line-height:1.3; }
+.toko-card .kom { align-self:flex-start; background:#e8f3ec; color:var(--green-soft); font-weight:800; font-size:12px; padding:3px 10px; border-radius:999px; }
+.toko-card a { margin-top:auto; text-align:center; background:var(--shopee, #ee4d2d); color:#fff; font-weight:700; font-size:14px; padding:10px; border-radius:12px; text-decoration:none; }
+.toko-card a:hover { filter:brightness(1.08); }
+.muted-note { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><span class="mark" aria-hidden="true">🛒</span> Mitra Lapak</a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/#produk">Produk</a>
+      <a href="/toko">Toko Shopee</a>
+      <a href="/affiliate">Disclosure</a>
+      <a href="/privacy">Privasi</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:0">
+    <h1>Direktori toko Shopee</h1>
+    <p>99 toko pilihan dari dashboard affiliate, diurutkan dari komisi tertinggi. Setiap tombol membuka toko aslinya di Shopee lewat tautan affiliate.</p>
+    <div class="note">Sebagian tautan di halaman ini adalah <strong>tautan affiliate</strong> - kami bisa mendapat komisi tanpa tambahan biaya untukmu. <a href="/affiliate">Detail</a>.</div>
+    <div class="toko-toolbar">
+      <input id="cariToko" type="search" placeholder="Cari nama toko…" aria-label="Cari toko">
+      <select id="urutToko" aria-label="Urutkan">
+        <option value="komisi">Komisi tertinggi</option>
+        <option value="nama">Nama A-Z</option>
+      </select>
+    </div>
+    <p class="muted-note" id="tokoCount"></p>
+  </section>
+  <div class="toko-grid" id="tokoGrid"></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Mitra Lapak</span>
+    <span><a href="/affiliate">Affiliate Disclosure</a> · <a href="/privacy">Privasi</a> · <a href="/terms">Ketentuan</a></span>
+  </div>
+</footer>
+
+<script>
+var TOKO = [{"name":"RiaBatrisyia","pct":25.0,"link":"https://s.shopee.co.id/50bYcpdQlz"},{"name":"DERIZZZ SHOP","pct":16.5,"link":"https://s.shopee.co.id/3qPbEghs8c"},{"name":"Narumishop.id","pct":15.0,"link":"https://s.shopee.co.id/1W1gSOqkrw"},{"name":"Glory Glow","pct":14.5,"link":"https://s.shopee.co.id/1BOq3ms1Yt"},{"name":"HD Material","pct":14.5,"link":"https://s.shopee.co.id/6L6wDHYM4M"},{"name":"Vasskin ID","pct":14.5,"link":"https://s.shopee.co.id/2qX42qlgAK"},{"name":"NITO Kids","pct":13.5,"link":"https://s.shopee.co.id/5frFQ3atRB"},{"name":"Daze_Stuff","pct":13.0,"link":"https://s.shopee.co.id/9KkXmnMvzE"},{"name":"FPR.PROJECT","pct":13.0,"link":"https://s.shopee.co.id/5VXpDkbWl7"},{"name":"Gifty by Anggi","pct":13.0,"link":"https://s.shopee.co.id/8fUqzZPTL2"},{"name":"YUMMAH.ID","pct":13.0,"link":"https://s.shopee.co.id/6AnW0yYzQM"},{"name":"Berkualitas Mart","pct":12.5,"link":"https://s.shopee.co.id/907hOBOCf8"},{"name":"Somix","pct":12.5,"link":"https://s.shopee.co.id/5qAfcMaG5D"},{"name":"Aisya Sandal","pct":12.0,"link":"https://s.shopee.co.id/7Ag3CoVBOa"},{"name":"dailycollar.official","pct":12.0,"link":"https://s.shopee.co.id/2VuDeEmwrH"},{"name":"active kids","pct":11.5,"link":"https://s.shopee.co.id/4fyiEDehSu"},{"name":"Asraf shoes","pct":11.5,"link":"https://s.shopee.co.id/1gL6ehq7Y2"},{"name":"Dreambabe","pct":11.5,"link":"https://s.shopee.co.id/W99GYuYuh"},{"name":"Herbal Needs Care","pct":11.5,"link":"https://s.shopee.co.id/1gL6ehq7X1"},{"name":"HESA MALL","pct":11.5,"link":"https://s.shopee.co.id/70Md0VVoiY"},{"name":"OKUR STORE","pct":11.5,"link":"https://s.shopee.co.id/30qUF9l2pP"},{"name":"artarawu","pct":11.0,"link":"https://s.shopee.co.id/40j1QzhEnh"},{"name":"FR_ Collectionn","pct":11.0,"link":"https://s.shopee.co.id/4qI8QWe47x"},{"name":"KangJokMotor","pct":11.0,"link":"https://s.shopee.co.id/30qUF9l2qQ"},{"name":"NoeMaeNie_snack","pct":11.0,"link":"https://s.shopee.co.id/115PrTsetq"},{"name":"NomorCantik_Lariz69","pct":11.0,"link":"https://s.shopee.co.id/1W1gSOqksz"},{"name":"Pilar Kebutuhan","pct":11.0,"link":"https://s.shopee.co.id/5qAfcMaG6C"},{"name":"Haidarrr_mandiri94","pct":10.5,"link":"https://s.shopee.co.id/60U5ofZckG"},{"name":"Verania Shop","pct":10.5,"link":"https://s.shopee.co.id/2gDdqXmJVJ"},{"name":"Al-Laiq Collection","pct":10.0,"link":"https://s.shopee.co.id/20xx3Joqr7"},{"name":"Chaiden Premium","pct":10.0,"link":"https://s.shopee.co.id/7fcJnjTHMk"},{"name":"CSA PALUGADA","pct":10.0,"link":"https://s.shopee.co.id/50bYcpdQn0"},{"name":"D M STORE","pct":10.0,"link":"https://s.shopee.co.id/4qI8QWe46u"},{"name":"ikkystoreee","pct":10.0,"link":"https://s.shopee.co.id/3LTKdljm9V"},{"name":"Nenden-store","pct":10.0,"link":"https://s.shopee.co.id/60U5ofZclL"},{"name":"ProAudio_JB","pct":10.0,"link":"https://s.shopee.co.id/Lpj4FvCFe"},{"name":"TOKO HIJAU DAUN","pct":10.0,"link":"https://s.shopee.co.id/6VQMPaXikO"},{"name":"Meart Official Store","pct":9.5,"link":"https://s.shopee.co.id/8Ks0axQk0w"},{"name":"Axo.11","pct":9.0,"link":"https://s.shopee.co.id/8poHBsOq05"},{"name":"CSLD STORE","pct":9.0,"link":"https://s.shopee.co.id/2VuDeEmwqE"},{"name":"Ella Kids","pct":9.0,"link":"https://s.shopee.co.id/3Vmkq4j8pZ"},{"name":"Inden Co. Parfums","pct":9.0,"link":"https://s.shopee.co.id/gSZSrtvZk"},{"name":"Anja Story","pct":8.5,"link":"https://s.shopee.co.id/2qX42qlgBN"},{"name":"AZGAR Official Store","pct":8.5,"link":"https://s.shopee.co.id/3Vmkq4j8oW"},{"name":"Digital Aksesoris","pct":8.5,"link":"https://s.shopee.co.id/2gDdqXmJWK"},{"name":"Fiore Hobbies","pct":8.5,"link":"https://s.shopee.co.id/4B2RdIgbTl"},{"name":"MAXSAGA","pct":8.5,"link":"https://s.shopee.co.id/qlzfAtIEn"},{"name":"Meehel.id","pct":8.5,"link":"https://s.shopee.co.id/2LanRvnaBD"},{"name":"Sunguik Games","pct":8.5,"link":"https://s.shopee.co.id/6fjmbtX5OS"},{"name":"ANM.ID_","pct":8.0,"link":"https://s.shopee.co.id/3g6B2NiVTb"},{"name":"ARIESHOP321","pct":8.0,"link":"https://s.shopee.co.id/5Auyp8cnR0"},{"name":"Fagam26 Olshop","pct":8.0,"link":"https://s.shopee.co.id/5frFQ3atQA"},{"name":"Lumiso","pct":8.0,"link":"https://s.shopee.co.id/6L6wDHYM5N"},{"name":"Mamora Food","pct":8.0,"link":"https://s.shopee.co.id/9fNOBPLfJK"},{"name":"Sabarsonjaya","pct":8.0,"link":"https://s.shopee.co.id/2BHNFcoDXB"},{"name":"variasi tas hajatan","pct":8.0,"link":"https://s.shopee.co.id/9AR7aUNZKB"},{"name":"ZEMIQ Tas Fashion","pct":8.0,"link":"https://s.shopee.co.id/1qeWr0pUD5"},{"name":"fitriatammamy","pct":7.5,"link":"https://s.shopee.co.id/70Md0VVojZ"},{"name":"Tren Muslim","pct":7.5,"link":"https://s.shopee.co.id/A00Ea1KOdQ"},{"name":"Al-Muslim313","pct":7.0,"link":"https://s.shopee.co.id/5LEP1RcA79"},{"name":"alprot","pct":7.0,"link":"https://s.shopee.co.id/1qeWr0pUC2"},{"name":"annanurulkh","pct":7.0,"link":"https://s.shopee.co.id/1LiGG5rODw"},{"name":"jayaLAMP","pct":7.0,"link":"https://s.shopee.co.id/8AYaOeRNLt"},{"name":"JOVELIE","pct":7.0,"link":"https://s.shopee.co.id/3B9uRSkPUQ"},{"name":"LUMORA MOTORCYCLE LIGHTING","pct":7.0,"link":"https://s.shopee.co.id/4VfI1ufKnr"},{"name":"Sabrina halawah","pct":7.0,"link":"https://s.shopee.co.id/AAJemKJlIT"},{"name":"Unggas shop","pct":7.0,"link":"https://s.shopee.co.id/3B9uRSkPVT"},{"name":"VIONA_DAILY","pct":7.0,"link":"https://s.shopee.co.id/AKd4ydJ7xW"},{"name":"BOMBER Store","pct":6.5,"link":"https://s.shopee.co.id/9pgoNiL1yN"},{"name":"Hatkids_","pct":6.5,"link":"https://s.shopee.co.id/20xx3Joqs8"},{"name":"Sulfur Bunda58","pct":6.5,"link":"https://s.shopee.co.id/8VBQnGQ6fz"},{"name":"Sifi Clothes","pct":6.0,"link":"https://s.shopee.co.id/7Ag3CoVBNb"},{"name":"Quillo31","pct":5.5,"link":"https://s.shopee.co.id/7pvk02Se1n"},{"name":"Toko Basyira","pct":5.5,"link":"https://s.shopee.co.id/2LanRvnaCE"},{"name":"AF HARVEST Farm","pct":5.0,"link":"https://s.shopee.co.id/5LEP1RcA64"},{"name":"Danish_Storee","pct":5.0,"link":"https://s.shopee.co.id/80FACLS0gq"},{"name":"Elevation surfboard store","pct":5.0,"link":"https://s.shopee.co.id/AUwVAwIUcZ"},{"name":"FOXLY DENIM","pct":5.0,"link":"https://s.shopee.co.id/4LLrpbfy8o"},{"name":"INY BEAUTY","pct":5.0,"link":"https://s.shopee.co.id/2BHNFcoDW8"},{"name":"Kaisa Hijab","pct":5.0,"link":"https://s.shopee.co.id/4VfI1ufKmo"},{"name":"Moonluxe","pct":5.0,"link":"https://s.shopee.co.id/7VItbQTuhh"},{"name":"ONE_KIDS","pct":5.0,"link":"https://s.shopee.co.id/5VXpDkbWmA"},{"name":"Pusat Handbody Super","pct":5.0,"link":"https://s.shopee.co.id/6VQMPaXijP"},{"name":"TiPawPets","pct":5.0,"link":"https://s.shopee.co.id/1LiGG5rOCv"},{"name":"toko makmur58","pct":5.0,"link":"https://s.shopee.co.id/6q3CoCWS4Y"},{"name":"VIORENZA JAYA","pct":5.0,"link":"https://s.shopee.co.id/4fyiEDehRt"},{"name":"ZoeStoreCase","pct":5.0,"link":"https://s.shopee.co.id/3qPbEghs9f"},{"name":"DAFFA FIBER OPTIK","pct":4.0,"link":"https://s.shopee.co.id/BWIrwvpab"},{"name":"milanestore","pct":3.5,"link":"https://s.shopee.co.id/6q3CoCWS3V"},{"name":"Toko Syahir 201","pct":3.0,"link":"https://s.shopee.co.id/4B2RdIgbSi"},{"name":"Velana Fashionable","pct":3.0,"link":"https://s.shopee.co.id/4LLrpbfy7n"},{"name":"Akihabara Packing Indonesia","pct":2.5,"link":"https://s.shopee.co.id/3g6B2NiVUc"},{"name":"Mumy Station","pct":2.5,"link":"https://s.shopee.co.id/9V3xz6MIeH"},{"name":"o.r.a.terkenal part99","pct":2.5,"link":"https://s.shopee.co.id/7KzTP7UY2e"},{"name":"Rainza Cool Scents","pct":2.5,"link":"https://s.shopee.co.id/5Auyp8cnS3"},{"name":"THRIFTTRORY","pct":2.0,"link":"https://s.shopee.co.id/1CsfdwSvY"},{"name":"Dapur Ceu Kokom","pct":1.0,"link":"https://s.shopee.co.id/6AnW0yYzPJ"},{"name":"ForTeen Comp","pct":1.0,"link":"https://s.shopee.co.id/3LTKdljmAW"},{"name":"TechCom.id","pct":1.0,"link":"https://s.shopee.co.id/40j1QzhEoi"}];
+var grid = document.getElementById('tokoGrid');
+var countEl = document.getElementById('tokoCount');
+var cari = document.getElementById('cariToko');
+var urut = document.getElementById('urutToko');
+
+function renderToko() {
+  var q = (cari.value || '').toLowerCase().trim();
+  var list = TOKO.filter(function (t) { return !q || t.name.toLowerCase().indexOf(q) !== -1; });
+  if (urut.value === 'nama') {
+    list.sort(function (a, b) { return a.name.localeCompare(b.name, 'id'); });
+  } else {
+    list.sort(function (a, b) { return b.pct - a.pct || a.name.localeCompare(b.name, 'id'); });
+  }
+  countEl.textContent = 'Menampilkan ' + list.length + ' dari ' + TOKO.length + ' toko.';
+  grid.textContent = '';
+  list.forEach(function (t) {
+    var card = document.createElement('article');
+    card.className = 'toko-card';
+    var h = document.createElement('h3');
+    h.textContent = t.name;
+    var kom = document.createElement('span');
+    kom.className = 'kom';
+    kom.textContent = 'Komisi hingga ' + t.pct + '%';
+    var a = document.createElement('a');
+    a.href = t.link;
+    a.target = '_blank';
+    a.rel = 'sponsored noopener noreferrer';
+    a.textContent = 'Buka Toko di Shopee';
+    card.appendChild(h);
+    card.appendChild(kom);
+    card.appendChild(a);
+    grid.appendChild(card);
+  });
+}
+
+cari.addEventListener('input', renderToko);
+urut.addEventListener('change', renderToko);
+renderToko();
+</script>
+</body>
+</html>
