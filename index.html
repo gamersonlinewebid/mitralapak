@@ -98,8 +98,8 @@ function categories() {
   return set;
 }
 
-function shopeeUrl(name) {
-  if (AFFILIATE.shopee) return AFFILIATE.shopee;
+var SHOPEE_LINKS = {"Minyak Goreng 2L": "https://s.shopee.co.id/4fyiCSoYz4", "Beras Pandan Wangi 5kg": "https://s.shopee.co.id/4qI8Olnve7", "Gula Pasir 1kg": "https://s.shopee.co.id/4LLrnqppf2", "Kopi Bubuk Sachet 165g": "https://s.shopee.co.id/4VfI09pCK5", "Teh Celup isi 25": "https://s.shopee.co.id/40j1PEr6L0", "Indomie Goreng (1 dus)": "https://s.shopee.co.id/7VItZkT1hw", "Kerupuk Udang 250g": "https://s.shopee.co.id/7KzTNRTf2v", "Sosis Sapi frozen": "https://s.shopee.co.id/7pvjyMRl22", "Sabun Cuci Piring 800ml": "https://s.shopee.co.id/7fcJm3SON1", "Detergen Bubuk 800g": "https://s.shopee.co.id/6q3CmWVZ3s", "Sikat & Pengki Set": "https://s.shopee.co.id/8VBQldAwiq", "Powerbank 10.000mAh": "https://s.shopee.co.id/8Ks0ZKBa3p"}; function shopeeUrl(name) {
+  if (SHOPEE_LINKS[name]) return SHOPEE_LINKS[name]; if (AFFILIATE.shopee) return AFFILIATE.shopee;
   return "https://shopee.co.id/search?keyword=" + encodeURIComponent(name);
 }
 function tokpedUrl(name) {
