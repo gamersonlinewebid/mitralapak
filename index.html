@@ -107,6 +107,29 @@
 
 var CATS = {"Elektronik & Gadget":{bg:["#dbeafe","#93c5fd"],emojis:["📱", "💻", "🎧", "⌚", "🔌"]},"Fashion":{bg:["#fce7f3","#f9a8d4"],emojis:["👕", "👗", "🧥", "👖", "🧢"]},"Hijab & Muslim":{bg:["#d1fae5","#6ee7b7"],emojis:["🧕", "🤲", "📿", "🕌"]},"Tas & Sepatu":{bg:["#fef3c7","#fcd34d"],emojis:["👜", "👟", "🎒", "👡"]},"Kecantikan":{bg:["#ffe4e6","#fda4af"],emojis:["💄", "🧴", "💅", "✨", "🌸"]},"Kesehatan & Herbal":{bg:["#dcfce7","#86efac"],emojis:["💊", "🌿", "🩺", "🍯"]},"Makanan & Minuman":{bg:["#ffedd5","#fdba74"],emojis:["🍜", "☕", "🍰", "🍿", "🥤", "🍔"]},"Rumah Tangga":{bg:["#ecfccb","#bef264"],emojis:["🏠", "🛋️", "🧺", "🪴", "🛏️", "🚿"]},"Ibu & Anak":{bg:["#e0f2fe","#7dd3fc"],emojis:["🧸", "🍼", "👶", "🎠"]},"Olahraga & Outdoor":{bg:["#ccfbf1","#5eead4"],emojis:["⚽", "🏋️", "🚴", "🏸", "⛺"]},"Otomotif":{bg:["#e2e8f0","#94a3b8"],emojis:["🏍️", "🚗", "🔧", "🛞"]},"Buku & Alat Tulis":{bg:["#e0e7ff","#a5b4fc"],emojis:["📚", "✏️", "📒", "📖"]},"Hobi & Koleksi":{bg:["#ede9fe","#c4b5fd"],emojis:["🎮", "🎸", "🎨", "🧩"]},"Hewan & Pet":{bg:["#fef9c3","#fde047"],emojis:["🐾", "🐱", "🐶", "🐟"]},"Perlengkapan & Industri":{bg:["#f1f5f9","#cbd5e1"],emojis:["🛠️", "🔩", "📦", "⚙️"]},"Serba Ada":{bg:["#fdf6ec","#fcd9a8"],emojis:["🛍️", "🛒", "🎁", "🏷️", "📦", "💳", "🎀", "🧾"]},"Dapur":{bg:["#fff7ed","#fed7aa"],emojis:["🍳"]},"Minuman":{bg:["#e0f2fe","#bae6fd"],emojis:["🥤"]},"Snack":{bg:["#fef3c7","#fde68a"],emojis:["🍿"]},"Kebersihan":{bg:["#e0f2fe","#a5f3fc"],emojis:["🧼"]}};;
 var CAT_ORDER = Object.keys(CATS);
+var CAT_PHOTOS = {
+  "Elektronik & Gadget": ["/hp-poco-x6-pro.jpg", "/produk-powerbank.jpg", "/banding-headset-tws.jpg"],
+  "Fashion": ["/banding-baju-combed30.jpg", "/banding-baju-combed24.jpg", "/banding-baju-combed30-premium.jpg"],
+  "Hijab & Muslim": ["/kat-hijab.jpg", "/kat-hijab-2.jpg"],
+  "Tas & Sepatu": ["/banding-tas-tote.jpg", "/banding-tas-ransel.jpg", "/banding-tas-selempang-kulit.jpg", "/banding-sepatu-slipon.jpg"],
+  "Kecantikan": ["/kat-kecantikan.jpg", "/kat-kecantikan-2.jpg"],
+  "Kesehatan & Herbal": ["/kat-herbal.jpg", "/kat-herbal-2.jpg"],
+  "Makanan & Minuman": ["/kat-makanan.jpg", "/kat-makanan-2.jpg", "/produk-indomie.jpg", "/produk-kopi.jpg"],
+  "Rumah Tangga": ["/kat-rumahtangga.jpg", "/banding-meja-lipat.jpg", "/banding-meja-kerja.jpg", "/banding-meja-makan.jpg"],
+  "Ibu & Anak": ["/kat-ibuanak.jpg", "/kat-ibuanak-2.jpg"],
+  "Olahraga & Outdoor": ["/kat-olahraga.jpg", "/kat-olahraga-2.jpg", "/banding-sepatu-lotto.jpg"],
+  "Otomotif": ["/kat-otomotif.jpg", "/kat-otomotif-2.jpg"],
+  "Buku & Alat Tulis": ["/kat-buku.jpg", "/kat-buku-2.jpg"],
+  "Hobi & Koleksi": ["/kat-hobi.jpg", "/kat-hobi-2.jpg"],
+  "Hewan & Pet": ["/kat-pet.jpg", "/kat-pet-2.jpg"],
+  "Perlengkapan & Industri": ["/kat-industri.jpg", "/kat-industri-2.jpg"],
+  "Serba Ada": ["/kat-serbaada.jpg", "/produk-kerupuk.jpg", "/banding-tas-ransel.jpg", "/produk-sikat-pengki.jpg", "/banding-headset-gaming-led.jpg"]
+};
+function catPhoto(cat, key) {
+  var arr = CAT_PHOTOS[cat];
+  return arr && arr.length ? arr[hashStr(key) % arr.length] : null;
+}
+
 
 function hashStr(s) {
   var h = 0;
@@ -273,7 +296,8 @@ function renderStores(reset) {
   var slice = list.slice(0, storeShown);
   slice.forEach(function (s) {
     storeGrid.appendChild(makeCard({
-      img: thumb(s.cat, s.name),
+      img: catPhoto(s.cat, s.name) || thumb(s.cat, s.name),
+      photo: !!catPhoto(s.cat, s.name),
       tag: s.cat,
       title: s.name,
       price: "Komisi hingga " + s.pct + "%",
