@@ -116,3 +116,26 @@ a { color: var(--green-soft); }
 .loadmore { background: var(--green); color: #fff; border: none; border-radius: 999px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; }
 .loadmore:hover { background: var(--green-soft); }
 .loadmore[hidden] { display: none; }
+
+/* HP comparison page */
+.hp-card .thumb { aspect-ratio: 1 / 1; background: #fff; padding: 10px; }
+.hp-card .thumb img { object-fit: contain; }
+.specs { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 2px; font-size: 13.5px; color: #4c4034; }
+.specs li span { display: inline-block; min-width: 62px; color: var(--muted); font-weight: 700; font-size: 12px; }
+.sub-title { color: var(--green); font-size: 20px; margin: 6px 0 12px; }
+.cmp { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); margin: 0 0 36px; }
+.cmp table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+.cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp thead th { background: #f3ead9; color: var(--green); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp tbody tr:nth-child(even) { background: #fffdf8; }
+.cmp td a { font-weight: 700; }
+.nowrap { white-space: nowrap; }
+.chips a.chip { text-decoration: none; display: inline-block; }
+
+/* compare page */
+.pros, .cons, .best { margin: 2px 0; font-size: 13.5px; }
+.pros b { color: var(--green-soft); }
+.cons b { color: var(--red); }
+.best { color: var(--muted); font-style: italic; }
+.buy.alt { background: var(--green); }
