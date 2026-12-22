@@ -308,3 +308,18 @@ body { background: #faf3e7; }
 .care-panel .mini-form button { border: 0; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; color: #fff; background: var(--green); cursor: pointer; }
 .care-panel .mini-form button[disabled] { opacity: .55; }
 .care-panel .mini-note { font-size: 11px; color: var(--muted); margin: 0; padding: 0 12px 10px; }
+/* versus comparator */
+.versus { padding: 18px; margin: 10px 0 34px; }
+.versus .section-title { margin-top: 4px; }
+.vs-pickers { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.vs-pickers select { flex: 1 1 220px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font: inherit; }
+.vs-badge { font-weight: 900; color: var(--red); font-size: 20px; padding: 0 4px; }
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+.vs-item { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.vs-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #fff; padding: 8px; display: block; }
+.vs-item div { padding: 10px 12px; font-weight: 700; font-size: 14px; }
+.vs-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14px; }
+.vs-table th, .vs-table td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+.vs-table th { width: 110px; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: .05em; }
+.vs-verdict { background: #eef7f0; border: 1px solid #cfe8d6; color: var(--green); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: 14px; }
+@media (max-width: 560px) { .vs-grid { grid-template-columns: 1fr; } }
