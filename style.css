@@ -330,3 +330,6 @@ body { background: #faf3e7; }
   background: #fff3e0; border: 1px dashed #f2b134;
   padding: 2px 8px; border-radius: 999px;
 }
+/* promo page */
+.surprise { padding: 18px; margin: 6px 0 30px; }
+.surprise .loadmore { margin-bottom: 6px; }
