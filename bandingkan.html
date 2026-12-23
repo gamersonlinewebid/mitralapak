@@ -39,9 +39,10 @@
     </div>
     <div class="chips" id="compareChips" role="group" aria-label="Filter kategori">
       <button class="chip active" type="button" data-cat="all">Semua (133)</button>
+      <button class="chip" type="button" data-cat="__promo__">🏷️ Promo/Diskon</button>
       <button class="chip" type="button" data-cat="hp">📱 HP & Gadget</button><button class="chip" type="button" data-cat="baju">👕 Baju</button><button class="chip" type="button" data-cat="tas">🎒 Tas</button><button class="chip" type="button" data-cat="sepatu">👟 Sepatu</button><button class="chip" type="button" data-cat="headset">🎧 Headset</button><button class="chip" type="button" data-cat="meja">🪑 Meja</button><button class="chip" type="button" data-cat="dapur">🍳 Dapur</button><button class="chip" type="button" data-cat="kecantikan">💄 Kecantikan</button><button class="chip" type="button" data-cat="ibu-anak">🍼 Ibu & Anak</button><button class="chip" type="button" data-cat="buku">📚 Buku</button><button class="chip" type="button" data-cat="hobi">🎮 Hobi & Koleksi</button><button class="chip" type="button" data-cat="pet">🐾 Hewan & Pet</button><button class="chip" type="button" data-cat="otomotif">🏍️ Otomotif</button><button class="chip" type="button" data-cat="olahraga">🏋️ Olahraga & Outdoor</button><button class="chip" type="button" data-cat="kesehatan">💊 Kesehatan</button><button class="chip" type="button" data-cat="laptop">💻 Laptop</button><button class="chip" type="button" data-cat="komputer">🖥️ Komputer & Monitor</button><button class="chip" type="button" data-cat="perawatan">🪒 Perawatan</button><button class="chip" type="button" data-cat="sparepart">🔧 Sparepart & Helm</button><button class="chip" type="button" data-cat="kamera">📷 Kamera</button><button class="chip" type="button" data-cat="smartwatch">⌚ Smartwatch</button><button class="chip" type="button" data-cat="audio">🔊 Audio</button><button class="chip" type="button" data-cat="hijab">🧕 Hijab & Muslim</button><button class="chip" type="button" data-cat="rumahtangga">🏠 Rumah Tangga</button><button class="chip" type="button" data-cat="industri">🛠️ Perlengkapan & Industri</button><button class="chip" type="button" data-cat="serbaada">🛍️ Serba Ada</button><button class="chip" type="button" data-cat="makanan">🍿 Makanan & Minuman</button><button class="chip" type="button" data-cat="mainan">🧸 Mainan Anak</button><button class="chip" type="button" data-cat="kebun">🌱 Alat Kebun</button><button class="chip" type="button" data-cat="tulis">✏️ Alat Tulis</button>
     </div>
-    <div class="note">Harga adalah <strong>perkiraan</strong> - selalu cek harga dan varian terbaru di Shopee. Tautan belanja adalah <strong>tautan affiliate</strong>: komisi kecil untuk kami, tanpa biaya tambahan untukmu. Label 🏷️ menandai listing yang judulnya menyebut promo - diskon dan voucher terbaru selalu muncul di halaman Shopee. <a href="/affiliate">Detail</a>.</div>
+    <div class="note">Sudah mencakup <strong>semua 16 kategori affiliate</strong> toko kami (fashion, elektronik, rumah tangga, kecantikan, otomotif, ibu-anak, hijab, tas-sepatu, makanan, buku-alat tulis, hobi, kesehatan, olahraga, hewan, industri, serba ada) plus gadget, laptop, kamera, motor, dan lainnya. Harga <strong>perkiraan</strong> - cek harga/voucher terbaru di Shopee. Label 🏷️ = listing menyebut promo/diskon; diskon asli selalu muncul di halaman Shopee saat diklik. <a href="/affiliate">Detail</a>.</div>
   </section>
 
   <a class="promo-banner" href="/promo">
@@ -492,7 +493,8 @@ function cardHTML(p) {
 function render() {
   var q = query.toLowerCase();
   var items = DATA.filter(function (p) {
-    return (activeCat === "all" || p.cat === activeCat) && (!q || (p.name + " " + p.catLabel + " " + p.pros).toLowerCase().indexOf(q) !== -1);
+    var matchCat = activeCat === "all" ? true : (activeCat === "__promo__" ? !!p.promo : p.cat === activeCat);
+    return matchCat && (!q || (p.name + " " + p.catLabel + " " + (p.promo||"") + " " + p.pros).toLowerCase().indexOf(q) !== -1);
   });
   grid.innerHTML = items.map(cardHTML).join("");
   countEl.textContent = "Menampilkan " + items.length + " dari " + DATA.length + " produk.";
